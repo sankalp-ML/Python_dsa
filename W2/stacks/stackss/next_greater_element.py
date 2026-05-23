@@ -1,0 +1,51 @@
+# # You are given an array arr[] of integers, the task is to find the next greater element for each element of the array i
+# # n order of their appearance in the array. Next greater element of an element in the array is the nearest element on the right
+# # which is greater than the current element.
+# # If there does not exist next greater of current element, then next greater element for current element is -1.
+
+# Examples
+
+# Input: arr[] = [1, 3, 2, 4]
+# Output: [3, 4, 4, -1]
+# Explanation: The next larger element to 1 is 3, 3 is 4, 2 is 4 and for 4, since it doesn't exist, it is -1.
+
+class Solution:
+    def nextLargerElement(self, arr):
+        n = len(arr)
+        res = []
+ 
+        for i in range(n):
+            found = -1
+            for j in range(i + 1, n):
+                if arr[j] > arr[i]:
+                    found = arr[j]
+                    break
+            res.append(found)
+
+        return res
+
+x = Solution()
+print(x.nextLargerElement([1, 3, 2, 4]))
+
+
+
+#optimizedsolution
+
+class Solution:
+    def nextLargerelement(self, arr):
+        n = len(arr)
+        res = [-1] * n
+        stack =[]
+        for i in range(n-1,-1,-1):
+            while stack and stack[-1] <= arr[i]:
+                stack.pop()
+            if stack:
+                res[i] = stack[-1]
+            stack.append(arr[i])
+        return res
+
+
+
+x = Solution()
+print(x.nextLargerelement([5,5,5,5]))
+
